@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-page">
+    <div class="auth-card">
+        <span class="eyebrow text-primary">{{ "HR/Admin" if role == "admin" else "Candidate" }} portal</span>
+        <h2 class="mb-3">Login</h2>
+        <form method="post">
+            <label class="form-label">Email</label>
+            <input class="form-control mb-3" type="email" name="email" required>
+            <label class="form-label">Password</label>
+            <input class="form-control mb-4" type="password" name="password" required>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+        </form>
+        {% if role != "admin" %}
+            <p class="text-center mt-3 mb-0">New candidate? <a href="{{ url_for('register') }}">Create account</a></p>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

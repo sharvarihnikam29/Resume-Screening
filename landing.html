@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="eyebrow">AI-enabled recruitment platform</span>
+                <h1>AI Resume Screening and Recruitment System</h1>
+                <p class="lead">Automate resume screening, job applications, shortlisting, interview scheduling, and hiring analytics from one professional HR workspace.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg text-primary fw-semibold">Register as Candidate</a>
+                    <a href="{{ url_for('login', role='admin') }}" class="btn btn-outline-light btn-lg">HR/Admin Login</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <p class="text-secondary mb-1">Hiring Pipeline</p>
+                            <h4 class="mb-0">Live Screening</h4>
+                        </div>
+                        <span class="badge rounded-pill text-bg-success">AI Ready</span>
+                    </div>
+                    <div class="candidate-score">
+                        <span>91%</span>
+                        <div>
+                            <strong>Meera Iyer</strong>
+                            <p class="mb-0">Data Analyst - Shortlisted</p>
+                        </div>
+                    </div>
+                    <div class="progress my-4" role="progressbar">
+                        <div class="progress-bar" style="width: 91%"></div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col"><strong>248</strong><small>Applicants</small></div>
+                        <div class="col"><strong>64</strong><small>Shortlisted</small></div>
+                        <div class="col"><strong>18</strong><small>Interviews</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="section" id="about">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <h2>Built for structured, faster hiring</h2>
+                    <p class="text-secondary">The system helps HR teams manage job posts, candidates, resumes, applications, screening scores, and interviews with a clean workflow suitable for an SDLC final-year project.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="feature-card"><i class="bi bi-file-earmark-person"></i><h5>Resume Screening</h5><p>Extract skills, compare requirements, and calculate matching percentage.</p></div></div>
+                        <div class="col-md-6"><div class="feature-card"><i class="bi bi-kanban"></i><h5>Application Tracking</h5><p>Track every candidate through review, shortlist, interview, rejection, and hiring.</p></div></div>
+                        <div class="col-md-6"><div class="feature-card"><i class="bi bi-bar-chart"></i><h5>Dashboard Analytics</h5><p>Monitor total jobs, candidates, applications, shortlists, rejections, and trends.</p></div></div>
+                        <div class="col-md-6"><div class="feature-card"><i class="bi bi-calendar-check"></i><h5>Interview Scheduling</h5><p>Create interview schedules and notify candidates about date, time, and mode.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-soft" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4"><h2>Contact HR Support</h2><p class="text-secondary">For project demos, system setup, and recruitment workflow support.</p></div>
+                <div class="col-lg-8">
+                    <form class="row g-3">
+                        <div class="col-md-6"><input class="form-control" placeholder="Name"></div>
+                        <div class="col-md-6"><input class="form-control" placeholder="Email"></div>
+                        <div class="col-12"><textarea class="form-control" rows="4" placeholder="Message"></textarea></div>
+                        <div class="col-12"><button class="btn btn-primary" type="button">Send Message</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

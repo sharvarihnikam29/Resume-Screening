@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}" class="active"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('admin_jobs') }}"><i class="bi bi-briefcase"></i>Jobs</a>
+        <a href="{{ url_for('admin_candidates') }}"><i class="bi bi-people"></i>Candidates</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-folder-check"></i>Applications</a>
+        <a href="{{ url_for('resume_screening') }}"><i class="bi bi-cpu"></i>Resume Screening</a>
+        <a href="{{ url_for('reports') }}"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">HR/Admin module</span><h1>Recruitment Dashboard</h1></div><button class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Create Job</button></div>
+        <div class="row g-3 mb-4">
+            <div class="col-md"><div class="metric-card"><span>Total Jobs</span><strong>{{ stats.total_jobs }}</strong></div></div>
+            <div class="col-md"><div class="metric-card"><span>Candidates</span><strong>{{ stats.total_candidates }}</strong></div></div>
+            <div class="col-md"><div class="metric-card"><span>Applications</span><strong>{{ stats.total_applications }}</strong></div></div>
+            <div class="col-md"><div class="metric-card"><span>Shortlisted</span><strong>{{ stats.shortlisted }}</strong></div></div>
+            <div class="col-md"><div class="metric-card"><span>Rejected</span><strong>{{ stats.rejected }}</strong></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-8"><div class="panel"><h5>Hiring Statistics</h5><canvas id="hiringChart" height="120"></canvas></div></div>
+            <div class="col-lg-4"><div class="panel"><h5>Candidate Ranking</h5>{% for candidate in candidates %}<div class="rank-row"><span>{{ loop.index }}</span><div><strong>{{ candidate.name }}</strong><p>{{ candidate.job }} - {{ candidate.score }}%</p></div></div>{% endfor %}</div></div>
+        </div>
+    </main>
+</div>
+{% endblock %}

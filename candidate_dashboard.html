@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('candidate_dashboard') }}" class="active"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('candidate_jobs') }}"><i class="bi bi-briefcase"></i>Available Jobs</a>
+        <a href="{{ url_for('application_status') }}"><i class="bi bi-list-check"></i>Applications</a>
+        <a href="{{ url_for('interview_schedule') }}"><i class="bi bi-calendar2-week"></i>Interviews</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Candidate workspace</span><h1>Dashboard</h1></div><button class="btn btn-primary"><i class="bi bi-upload me-2"></i>Upload Resume</button></div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4"><div class="metric-card"><span>Available Jobs</span><strong>{{ jobs|length }}</strong></div></div>
+            <div class="col-md-4"><div class="metric-card"><span>Applications</span><strong>{{ applications|length }}</strong></div></div>
+            <div class="col-md-4"><div class="metric-card"><span>Interviews</span><strong>{{ interviews|length }}</strong></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel">
+                    <h5>Profile Management</h5>
+                    <form class="row g-3 mt-1">
+                        <div class="col-md-6"><input class="form-control" value="Candidate Name"></div>
+                        <div class="col-md-6"><input class="form-control" value="candidate@example.com"></div>
+                        <div class="col-12"><input class="form-control" value="Python, Flask, MySQL, Data Analysis"></div>
+                        <div class="col-12"><button class="btn btn-outline-primary" type="button">Update Profile</button></div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="panel">
+                    <h5>Notifications</h5>
+                    <div class="notification"><i class="bi bi-check-circle"></i>Your Data Analyst application moved to interview stage.</div>
+                    <div class="notification"><i class="bi bi-info-circle"></i>Upload latest resume for improved screening score.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

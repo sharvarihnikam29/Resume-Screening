@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('candidate_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('candidate_jobs') }}"><i class="bi bi-briefcase"></i>Available Jobs</a>
+        <a href="{{ url_for('application_status') }}" class="active"><i class="bi bi-list-check"></i>Applications</a>
+        <a href="{{ url_for('interview_schedule') }}"><i class="bi bi-calendar2-week"></i>Interviews</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Tracking</span><h1>Application Status</h1></div></div>
+        <div class="panel table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>ID</th><th>Job</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>{% for app in applications %}<tr><td>#{{ app.id }}</td><td>{{ app.job }}</td><td>{{ app.date }}</td><td><span class="status-pill">{{ app.status }}</span></td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

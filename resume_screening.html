@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('admin_jobs') }}"><i class="bi bi-briefcase"></i>Jobs</a>
+        <a href="{{ url_for('admin_candidates') }}"><i class="bi bi-people"></i>Candidates</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-folder-check"></i>Applications</a>
+        <a href="{{ url_for('resume_screening') }}" class="active"><i class="bi bi-cpu"></i>Resume Screening</a>
+        <a href="{{ url_for('reports') }}"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Future AI module</span><h1>Resume Screening</h1></div></div>
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="panel">
+                    <h5>Upload Resume and Extract Skills</h5>
+                    <form method="post" class="mt-3">
+                        <label class="form-label">Candidate Name</label><input class="form-control mb-3" name="candidate_name" required>
+                        <label class="form-label">Resume File</label><input class="form-control mb-3" type="file" accept=".pdf,.docx">
+                        <label class="form-label">Extracted Skills</label><input class="form-control mb-3" name="resume_skills" placeholder="Python, Flask, SQL" required>
+                        <label class="form-label">Job Requirement</label><select class="form-select mb-4" name="job_id">{% for job in jobs %}<option value="{{ job.id }}">{{ job.title }}</option>{% endfor %}</select>
+                        <button class="btn btn-primary w-100">Calculate Match</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="panel">
+                    <h5>Candidate Score and Ranking</h5>
+                    {% if result %}
+                    <div class="screening-result">
+                        <div class="score-circle">{{ result.match }}%</div>
+                        <div>
+                            <h4>{{ result.candidate }}</h4>
+                            <p class="text-secondary mb-2">{{ result.job.title }}</p>
+                            <p><strong>Resume Skills:</strong> {{ result.resume_skills|join(", ") }}</p>
+                            <p><strong>Required Skills:</strong> {{ result.job.skills|join(", ") }}</p>
+                            <span class="badge text-bg-primary">Score {{ result.score }}</span>
+                            <span class="badge text-bg-success">{{ result.recommendation }}</span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-secondary mb-0">Submit candidate skills to generate matching percentage, score, and shortlist recommendation.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

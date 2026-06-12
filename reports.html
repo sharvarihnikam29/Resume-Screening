@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('admin_jobs') }}"><i class="bi bi-briefcase"></i>Jobs</a>
+        <a href="{{ url_for('admin_candidates') }}"><i class="bi bi-people"></i>Candidates</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-folder-check"></i>Applications</a>
+        <a href="{{ url_for('resume_screening') }}"><i class="bi bi-cpu"></i>Resume Screening</a>
+        <a href="{{ url_for('reports') }}" class="active"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Reports</span><h1>Recruitment Analytics</h1></div><button class="btn btn-outline-primary"><i class="bi bi-download me-2"></i>Export Report</button></div>
+        <div class="row g-4">
+            <div class="col-lg-7"><div class="panel"><h5>Hiring Funnel</h5><canvas id="funnelChart" height="150"></canvas></div></div>
+            <div class="col-lg-5"><div class="panel"><h5>Report Summary</h5><p>Total Jobs: {{ stats.total_jobs }}</p><p>Total Candidates: {{ stats.total_candidates }}</p><p>Shortlisted: {{ stats.shortlisted }}</p><p>Rejected: {{ stats.rejected }}</p></div></div>
+        </div>
+    </main>
+</div>
+{% endblock %}

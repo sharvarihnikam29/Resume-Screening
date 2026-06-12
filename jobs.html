@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('candidate_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('candidate_jobs') }}" class="active"><i class="bi bi-briefcase"></i>Available Jobs</a>
+        <a href="{{ url_for('application_status') }}"><i class="bi bi-list-check"></i>Applications</a>
+        <a href="{{ url_for('interview_schedule') }}"><i class="bi bi-calendar2-week"></i>Interviews</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Candidate module</span><h1>Available Jobs</h1></div></div>
+        <div class="row g-4">
+            {% for job in jobs %}
+            <div class="col-lg-4">
+                <div class="job-card">
+                    <span class="badge text-bg-primary mb-3">{{ job.type }}</span>
+                    <h4>{{ job.title }}</h4>
+                    <p class="text-secondary">{{ job.department }} - {{ job.location }}</p>
+                    <div class="skill-list">{% for skill in job.skills %}<span>{{ skill }}</span>{% endfor %}</div>
+                    <form method="post" action="{{ url_for('apply_job', job_id=job.id) }}">
+                        <button class="btn btn-primary w-100 mt-4">Apply Now</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

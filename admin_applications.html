@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('admin_jobs') }}"><i class="bi bi-briefcase"></i>Jobs</a>
+        <a href="{{ url_for('admin_candidates') }}"><i class="bi bi-people"></i>Candidates</a>
+        <a href="{{ url_for('admin_applications') }}" class="active"><i class="bi bi-folder-check"></i>Applications</a>
+        <a href="{{ url_for('resume_screening') }}"><i class="bi bi-cpu"></i>Resume Screening</a>
+        <a href="{{ url_for('reports') }}"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Application tracking</span><h1>View Applications</h1></div><button class="btn btn-primary"><i class="bi bi-calendar-plus me-2"></i>Schedule Interview</button></div>
+        <div class="panel table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>ID</th><th>Candidate</th><th>Job</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>{% for app in applications %}<tr><td>#{{ app.id }}</td><td>{{ app.candidate }}</td><td>{{ app.job }}</td><td>{{ app.date }}</td><td><span class="status-pill">{{ app.status }}</span></td><td><button class="btn btn-sm btn-outline-primary">Update</button></td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="{{ url_for('admin_jobs') }}"><i class="bi bi-briefcase"></i>Jobs</a>
+        <a href="{{ url_for('admin_candidates') }}" class="active"><i class="bi bi-people"></i>Candidates</a>
+        <a href="{{ url_for('admin_applications') }}"><i class="bi bi-folder-check"></i>Applications</a>
+        <a href="{{ url_for('resume_screening') }}"><i class="bi bi-cpu"></i>Resume Screening</a>
+        <a href="{{ url_for('reports') }}"><i class="bi bi-file-earmark-bar-graph"></i>Reports</a>
+    </aside>
+    <main class="content-area">
+        <div class="page-heading"><div><span class="eyebrow text-primary">Candidate database</span><h1>View, Search and Filter Candidates</h1></div></div>
+        <form class="mb-4"><input class="form-control search-input" name="q" value="{{ query }}" placeholder="Search by name or job role"></form>
+        <div class="panel table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>Name</th><th>Email</th><th>Applied Job</th><th>Skills</th><th>Score</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>{% for c in candidates %}<tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.job }}</td><td>{{ c.skills|join(", ") }}</td><td><strong>{{ c.score }}%</strong></td><td><span class="status-pill">{{ c.status }}</span></td><td><button class="btn btn-sm btn-success">Shortlist</button> <button class="btn btn-sm btn-outline-danger">Reject</button></td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </main>
+</div>
+{% endblock %}
